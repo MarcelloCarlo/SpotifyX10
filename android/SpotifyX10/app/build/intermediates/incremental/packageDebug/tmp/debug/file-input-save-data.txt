@@ -1,0 +1,7 @@
+#Internal package file, do not edit.
+#Mon Jul 27 23:26:05 PST 2026
+0.base=/Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/build/intermediates/transforms/dexMerger/debug/0
+0.path=classes.dex
+count=1
+0.baseType=DIRECTORY
+0.set=DEX

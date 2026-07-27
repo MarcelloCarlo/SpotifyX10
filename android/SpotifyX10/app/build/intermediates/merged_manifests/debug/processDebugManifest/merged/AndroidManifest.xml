@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.spotifyx10"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="7"
+        android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application
+        android:debuggable="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="SpotifyX10"
+        android:testOnly="true"
+        android:theme="@android:style/Theme.Black.NoTitleBar" >
+        <activity
+            android:name="com.spotifyx10.MainActivity"
+            android:label="SpotifyX10" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.spotifyx10.HomeActivity"
+            android:label="Now Playing" />
+        <activity
+            android:name="com.spotifyx10.SearchActivity"
+            android:label="Search" />
+        <activity
+            android:name="com.spotifyx10.PlaylistsActivity"
+            android:label="Playlists" />
+        <activity
+            android:name="com.spotifyx10.TrackListActivity"
+            android:label="Tracks" />
+
+        <service android:name="com.spotifyx10.PlayerService" />
+
+        <receiver android:name="com.spotifyx10.NowPlayingWidget" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.spotifyx10.TRACK_UPDATE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.spotifyx10.WIDGET_PLAY_PAUSE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.spotifyx10.WIDGET_NEXT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.spotifyx10.WIDGET_PREV" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+    </application>
+
+</manifest>
