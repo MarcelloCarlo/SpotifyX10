@@ -19,6 +19,13 @@ android {
 
     useLibrary 'org.apache.http.legacy'
 
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jni/libs']
+            jni.srcDirs = []
+        }
+    }
+
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_7

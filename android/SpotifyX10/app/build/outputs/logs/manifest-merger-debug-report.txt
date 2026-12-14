@@ -1,23 +1,23 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
-INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
+INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
 	package
 		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:3:5-29
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
 	android:versionName
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
 	android:versionCode
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-58:12
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:1-59:12
 		INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml
 	xmlns:android
 		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:2:11-69
@@ -34,97 +34,99 @@ ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/
 	android:name
 		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:7:22-73
 application
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:9:5-57:19
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:9:5-58:19
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:10:9-35
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:11:9-35
 	android:icon
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:11:9-43
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:12:9-43
 	android:theme
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:12:9-62
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:13:9-62
+	android:name
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:10:9-28
 activity#com.spotifyx10.MainActivity
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:14:9-20:20
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:15:9-21:20
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:15:13-39
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:16:13-39
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:14:19-47
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:15:19-47
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:16:13-19:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:17:13-20:29
 action#android.intent.action.MAIN
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:17:17-69
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:18:17-69
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:17:25-66
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:18:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:18:17-77
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:19:17-77
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:18:27-74
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:19:27-74
 activity#com.spotifyx10.HomeActivity
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:22:9-23:43
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:23:9-24:43
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:23:13-40
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:24:13-40
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:22:19-47
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:23:19-47
 activity#com.spotifyx10.SearchActivity
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:25:9-26:38
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:26:9-27:38
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:26:13-35
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:27:13-35
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:25:19-49
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:26:19-49
 activity#com.spotifyx10.PlaylistsActivity
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:28:9-29:41
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:29:9-30:41
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:29:13-38
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:30:13-38
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:28:19-52
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:29:19-52
 activity#com.spotifyx10.TrackListActivity
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:31:9-32:38
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:32:9-33:38
 	android:label
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:32:13-35
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:33:13-35
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:31:19-52
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:32:19-52
 service#com.spotifyx10.PlayerService
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:34:9-50
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:35:9-50
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:34:18-47
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:35:18-47
 receiver#com.spotifyx10.NowPlayingWidget
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:36:9-55:20
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:37:9-56:20
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:36:19-51
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:37:19-51
 intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:37:13-39:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:38:13-40:29
 action#android.appwidget.action.APPWIDGET_UPDATE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:38:17-84
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:39:17-84
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:38:25-81
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:39:25-81
 intent-filter#action:name:com.spotifyx10.TRACK_UPDATE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:40:13-42:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:41:13-43:29
 action#com.spotifyx10.TRACK_UPDATE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:41:17-70
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:42:17-70
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:41:25-67
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:42:25-67
 intent-filter#action:name:com.spotifyx10.WIDGET_PLAY_PAUSE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:43:13-45:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:44:13-46:29
 action#com.spotifyx10.WIDGET_PLAY_PAUSE
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:44:17-75
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:45:17-75
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:44:25-72
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:45:25-72
 intent-filter#action:name:com.spotifyx10.WIDGET_NEXT
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:46:13-48:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:47:13-49:29
 action#com.spotifyx10.WIDGET_NEXT
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:47:17-69
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:48:17-69
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:47:25-66
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:48:25-66
 intent-filter#action:name:com.spotifyx10.WIDGET_PREV
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:49:13-51:29
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:50:13-52:29
 action#com.spotifyx10.WIDGET_PREV
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:50:17-69
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:51:17-69
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:50:25-66
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:51:25-66
 meta-data#android.appwidget.provider
-ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:52:13-54:55
+ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:53:13-55:55
 	android:resource
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:54:17-52
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:55:17-52
 	android:name
-		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:53:17-58
+		ADDED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml:54:17-58
 uses-sdk
 INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /Users/johgutie/Documents/spotifyx10/android/SpotifyX10/app/src/main/AndroidManifest.xml

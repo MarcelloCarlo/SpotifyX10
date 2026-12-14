@@ -1,16 +1,20 @@
 # SpotifyX10
 
-A Spotify client for the Sony Xperia X10 Mini (Android 2.1). A Python/Flask proxy server handles Spotify auth, API calls, and audio streaming. The Android app acts as a remote control and audio player.
+A Spotify client for the Sony Xperia X10 Mini (Android 2.1). The app talks to the Spotify Web API **directly over TLS 1.3** — wolfSSL is bundled as a native library, since Android 2.1's own TLS stack can't negotiate with modern servers. The Python/Flask server is only needed for audio streaming on the phone speaker.
 
 ```
-┌─────────────────┐       HTTP        ┌──────────────┐     HTTPS      ┌─────────────┐
-│  Xperia X10 Mini│ ◄──────────────► │  Flask Server │ ◄────────────► │ Spotify API  │
-│  (Android 2.1)  │   port 5000      │  (Python)     │   OAuth2 +     │              │
-│                 │   REST + stream  │              │   Web API      │              │
-└─────────────────┘                  │  librespot   │                └─────────────┘
-                                      │  + FFmpeg    │
+┌─────────────────┐  TLS 1.3/wolfSSL  ┌─────────────┐
+│  Xperia X10 Mini│ ◄───────────────► │ Spotify API  │   control: search, playlists,
+│  (Android 2.1)  │                   │              │   play/pause, devices, volume
+│                 │       HTTP        ┌──────────────┐     HTTPS      ┌─────────────┐
+│                 │ ◄───────────────► │  Flask Server │ ◄────────────► │ Spotify API  │
+└─────────────────┘   port 5000       │  (Python)     │   OAuth2 +     │              │
+                     REST + stream    │  librespot    │   Web API      │              │
+                                      │  + FFmpeg    │                └─────────────┘
                                       └──────────────┘
 ```
+
+**Direct mode** (default once configured): the app calls `api.spotify.com` itself — no server needed, and remote control works on any network, not just your LAN. **Server mode** is still used for the `/stream` audio pipeline (librespot + FFmpeg) and remains available as a full fallback.
 
 ## Prerequisites
 
@@ -117,7 +121,39 @@ librespot (Spotify Connect) → raw PCM (s16le, 44100Hz, stereo)
 
 The server registers as a Spotify Connect device named **"SpotifyX10"**. When the X10 app detects playback on this device, it automatically starts playing the `/stream` audio on the phone speaker.
 
-## 4. Android App Setup
+## 4. Direct Mode (no server needed)
+
+Direct mode lets the app talk to the Spotify Web API itself over TLS 1.3 (wolfSSL native library, `libwolfssljni.so`, armeabi). Remote control — search, playlists, devices, volume, playback — works on any network without the Flask server. The server is still required for audio streaming to the phone speaker.
+
+### Get a refresh token
+
+The OAuth consent screen can't run on the X10 Mini's 2010 browser, so you authorize once on a modern device and give the app the resulting refresh token (it doesn't expire):
+
+1. Set up and start the Flask server (below), then open `http://localhost:5000` in a browser and log in with Spotify.
+2. Read the refresh token from the server's token cache:
+   ```bash
+   python3 -c "import json; print(json.load(open('server/.spotify_token_cache'))['refresh_token'])"
+   ```
+
+### Configure the app
+
+1. Open SpotifyX10 on the phone
+2. Scroll to **Direct Spotify (no server)**:
+   - **Client ID** — from your Spotify Developer app (same one the server uses)
+   - **Client Secret** — same
+   - **Refresh Token** — from the step above
+3. Tap **Connect Direct**
+
+The app verifies the token over TLS, saves it, and auto-connects on future launches. Both modes can be active at once: control goes direct, and the X10 speaker button uses the server's stream if one is configured.
+
+### Technical notes
+
+- **TLS**: wolfSSL v5.7.6-stable, TLS 1.3, ChaCha20-Poly1305 only (AES-GCM has alignment issues on ARMv6), forced 32-bit ARM mode, Java-side DNS resolution with SNI. Rebuild the `.so` with `./build-wolfssl.sh` (requires Docker).
+- **CAs**: `app/src/main/assets/cacerts.pem` — 8 roots (DigiCert G2/G3 cover `api.spotify.com` and `i.scdn.co`, Starfield G2 covers `accounts.spotify.com`). Certificate verification is never disabled.
+- **Polling**: direct mode polls player state every 5s instead of 3s — each poll is a full TLS handshake on a 600 MHz CPU.
+- **Secrets**: the client secret is stored in the app's private `SharedPreferences`. Fine for a personal device; don't ship this APK around.
+
+## 5. Android App Setup
 
 ### Build Requirements
 
@@ -157,7 +193,7 @@ gradle wrapper --gradle-version 5.6.4
 
 Or download the JAR manually into `gradle/wrapper/`.
 
-## 5. Connecting the App
+## 6. Connecting the App
 
 1. Start the server on your computer
 2. Connect the X10 Mini to the same WiFi network
@@ -169,7 +205,7 @@ Or download the JAR manually into `gradle/wrapper/`.
 
 If the server shows "Not logged in", open the server URL in a browser on any device and authenticate with Spotify first.
 
-## 6. Usage
+## 7. Usage
 
 ### Remote Control
 
@@ -210,7 +246,7 @@ The Xperia X10 Mini has significant limitations that shaped every design decisio
 | RAM | 128 MB | Minimal object allocation, no image caching |
 | CPU | 600 MHz ARM | 8-thread network scan, simple UI |
 | Screen | 240 x 320 (LDPI) | Compact layout, landscape side-by-side mode |
-| TLS | Old stack | Can't talk to Spotify API directly (needs HTTP proxy) |
+| TLS | Old stack | Solved: bundled wolfSSL gives TLS 1.3 for direct Spotify API access |
 | Emoji | Not supported | All UI uses ASCII text (Prev, Play, Next, etc.) |
 
 ## Troubleshooting

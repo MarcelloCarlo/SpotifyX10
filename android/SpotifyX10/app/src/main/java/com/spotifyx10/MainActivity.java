@@ -19,7 +19,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import android.os.AsyncTask;
 import com.spotifyx10.api.ApiClient;
+import com.spotifyx10.api.SpotifyDirect;
+import com.spotifyx10.api.TlsHelper;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.methods.HttpGet;
@@ -45,6 +48,11 @@ public class MainActivity extends Activity {
     private EditText portInput;
     private Button connectBtn;
     private TextView statusText;
+    private EditText clientIdInput;
+    private EditText clientSecretInput;
+    private EditText refreshTokenInput;
+    private Button directConnectBtn;
+    private TextView directStatus;
     private Handler handler = new Handler();
     private volatile boolean scanning = false;
     private boolean useHttps = false;
@@ -158,6 +166,40 @@ public class MainActivity extends Activity {
         statusLp.topMargin = 8;
         root.addView(statusText, statusLp);
 
+        root.addView(UI.divider(this), UI.fixedH(1, this));
+
+        // --- Direct mode section (no server needed) ---
+        TextView directLabel = UI.label(this, "Direct Spotify (no server)", UI.TEXT_DIM, 13);
+        LinearLayout.LayoutParams directLabelLp = UI.fillW();
+        directLabelLp.topMargin = 10;
+        directLabelLp.bottomMargin = 4;
+        root.addView(directLabel, directLabelLp);
+
+        clientIdInput = UI.input(this, "Client ID");
+        LinearLayout.LayoutParams cidLp = UI.fillW();
+        cidLp.bottomMargin = 4;
+        root.addView(clientIdInput, cidLp);
+
+        clientSecretInput = UI.input(this, "Client Secret");
+        LinearLayout.LayoutParams csLp = UI.fillW();
+        csLp.bottomMargin = 4;
+        root.addView(clientSecretInput, csLp);
+
+        refreshTokenInput = UI.input(this, "Refresh Token");
+        LinearLayout.LayoutParams rtLp = UI.fillW();
+        rtLp.bottomMargin = 4;
+        root.addView(refreshTokenInput, rtLp);
+
+        directConnectBtn = UI.accentButton(this, "Connect Direct");
+        LinearLayout.LayoutParams directConnectLp = UI.fillW();
+        root.addView(directConnectBtn, directConnectLp);
+
+        directStatus = UI.labelNormal(this, "", UI.TEXT_DIM, 12);
+        directStatus.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams directStatusLp = UI.fillW();
+        directStatusLp.topMargin = 6;
+        root.addView(directStatus, directStatusLp);
+
         Button exitBtn = UI.styledButton(this, "Exit");
         exitBtn.setTextColor(0xFFFF6B6B);
         LinearLayout.LayoutParams exitLp = UI.fillW();
@@ -172,6 +214,18 @@ public class MainActivity extends Activity {
         String savedUrl = prefs.getString("server_url", "");
         if (savedUrl.length() > 0) {
             parseUrlIntoFields(savedUrl);
+        }
+
+        // Prefill saved direct-mode credentials
+        String savedClientId = prefs.getString("client_id", "");
+        if (savedClientId.length() > 0) {
+            clientIdInput.setText(savedClientId);
+            clientSecretInput.setText(prefs.getString("client_secret", ""));
+            refreshTokenInput.setText(prefs.getString("refresh_token", ""));
+        }
+        // Auto-connect when direct mode was previously set up
+        if (prefs.getBoolean("direct_mode", false)) {
+            autoConnectDirect();
         }
 
         // Listeners
@@ -194,6 +248,13 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(View v) {
                 connectManual();
+            }
+        });
+
+        directConnectBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                connectDirect();
             }
         });
 
@@ -248,8 +309,7 @@ public class MainActivity extends Activity {
         connectToServer(url);
     }
 
-    private void connectToServer(final String url) {
-        ApiClient.setServerUrl(url);
+    private void connectToServer(final String url) {        ApiClient.setServerUrl(url);
         statusText.setText("Connecting...");
         statusText.setTextColor(UI.ACCENT);
         connectBtn.setEnabled(false);
@@ -278,6 +338,89 @@ public class MainActivity extends Activity {
                 connectBtn.setEnabled(true);
             }
         });
+    }
+
+    private void connectDirect() {
+        final String id = clientIdInput.getText().toString().trim();
+        final String secret = clientSecretInput.getText().toString().trim();
+        final String refresh = refreshTokenInput.getText().toString().trim();
+
+        if (id.length() == 0 || refresh.length() == 0) {
+            directStatus.setTextColor(0xFFFF6B6B);
+            directStatus.setText("Client ID and Refresh Token required");
+            return;
+        }
+
+        directConnectBtn.setEnabled(false);
+        directStatus.setTextColor(UI.ACCENT);
+        directStatus.setText("Connecting over TLS...");
+
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... v) {
+                if (!TlsHelper.isAvailable()) {
+                    return "TLS init failed";
+                }
+                SpotifyDirect.configure(id, secret, refresh);
+                return SpotifyDirect.testConnection();
+            }
+
+            @Override
+            protected void onPostExecute(String error) {
+                directConnectBtn.setEnabled(true);
+                if (error == null) {
+                    getSharedPreferences("spotifyx10", MODE_PRIVATE).edit()
+                            .putString("client_id", id)
+                            .putString("client_secret", secret)
+                            .putString("refresh_token", refresh)
+                            .putBoolean("direct_mode", true)
+                            .commit();
+                    ApiClient.setDirectMode(true);
+                    directStatus.setTextColor(UI.ACCENT);
+                    directStatus.setText("Connected (direct)");
+                    startActivity(new Intent(MainActivity.this, HomeActivity.class));
+                } else {
+                    ApiClient.setDirectMode(false);
+                    directStatus.setTextColor(0xFFFF6B6B);
+                    directStatus.setText("Error: " + error);
+                }
+            }
+        }.execute();
+    }
+
+    /** Silent reconnect using saved credentials. */
+    private void autoConnectDirect() {
+        final SharedPreferences prefs = getSharedPreferences("spotifyx10", MODE_PRIVATE);
+        final String id = prefs.getString("client_id", "");
+        final String secret = prefs.getString("client_secret", "");
+        final String refresh = prefs.getString("refresh_token", "");
+
+        directStatus.setTextColor(UI.TEXT_DIM);
+        directStatus.setText("Direct mode saved, connecting...");
+
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... v) {
+                if (!TlsHelper.isAvailable()) {
+                    return "TLS init failed";
+                }
+                SpotifyDirect.configure(id, secret, refresh);
+                return SpotifyDirect.testConnection();
+            }
+
+            @Override
+            protected void onPostExecute(String error) {
+                if (error == null) {
+                    ApiClient.setDirectMode(true);
+                    directStatus.setTextColor(UI.ACCENT);
+                    directStatus.setText("Direct mode active");
+                    startActivity(new Intent(MainActivity.this, HomeActivity.class));
+                } else {
+                    directStatus.setTextColor(0xFFFF6B6B);
+                    directStatus.setText("Direct token error.\nRe-enter credentials below.");
+                }
+            }
+        }.execute();
     }
 
     private void startScan() {

@@ -351,13 +351,16 @@ public class HomeActivity extends Activity {
     }
 
     private void startPolling() {
+        // Direct mode does a full TLS handshake per poll on a 600 MHz CPU —
+        // poll a little slower to keep it responsive
+        int interval = ApiClient.isDirectMode() ? 5000 : 3000;
         pollHandler.postDelayed(new Runnable() {
             @Override
             public void run() {
                 pollPlayerState();
-                pollHandler.postDelayed(this, 3000);
+                pollHandler.postDelayed(this, ApiClient.isDirectMode() ? 5000 : 3000);
             }
-        }, 3000);
+        }, interval);
     }
 
     private void pollAfterDelay(int ms) {
@@ -464,33 +467,21 @@ public class HomeActivity extends Activity {
     }
 
     private void loadAlbumArt(final String url) {
-        new AsyncTask<String, Void, Bitmap>() {
+        ApiClient.fetchImage(url, new ApiClient.ImageCallback() {
             @Override
-            protected Bitmap doInBackground(String... params) {
-                try {
-                    String encoded = java.net.URLEncoder.encode(params[0], "UTF-8");
-                    String proxyUrl = ApiClient.getServerUrl() + "/api/image?url=" + encoded;
-                    org.apache.http.HttpResponse resp =
-                        new org.apache.http.impl.client.DefaultHttpClient()
-                            .execute(new org.apache.http.client.methods.HttpGet(proxyUrl));
-                    java.io.InputStream is = resp.getEntity().getContent();
-                    return BitmapFactory.decodeStream(is);
-                } catch (Exception e) {
-                    return null;
-                }
+            public void onSuccess(Bitmap bmp) {
+                albumArt.setImageBitmap(bmp);
+                albumArt.setVisibility(View.VISIBLE);
+                cachedAlbumArt = bmp;
+                cachedArtUrl = url;
+                updateWidgetAlbumArt(bmp);
             }
 
             @Override
-            protected void onPostExecute(Bitmap bmp) {
-                if (bmp != null) {
-                    albumArt.setImageBitmap(bmp);
-                    albumArt.setVisibility(View.VISIBLE);
-                    cachedAlbumArt = bmp;
-                    cachedArtUrl = url;
-                    updateWidgetAlbumArt(bmp);
-                }
+            public void onError(String error) {
+                // Keep the previous art, if any
             }
-        }.execute(url);
+        });
     }
 
     private void updateWidgetAlbumArt(Bitmap bmp) {
@@ -585,6 +576,17 @@ public class HomeActivity extends Activity {
             return;
         }
 
+        // Audio streaming always needs the proxy server (librespot + FFmpeg)
+        if (ApiClient.getServerUrl().length() == 0) {
+            new AlertDialog.Builder(HomeActivity.this)
+                .setTitle("Server Required")
+                .setMessage("Playing audio on the X10 speaker needs the streaming server.\n\n"
+                    + "Configure it on the main screen. Remote control works without it.")
+                .setPositiveButton("OK", null)
+                .show();
+            return;
+        }
+
         x10Btn.setText("...");
         x10Btn.setEnabled(false);
 
@@ -642,6 +644,13 @@ public class HomeActivity extends Activity {
     }
 
     private void startLocalStream() {
+        // Streaming needs the server even in direct mode; without one, skip
+        // the auto-connect instead of handing PlayerService a broken URL
+        if (ApiClient.getServerUrl().length() == 0) {
+            suppressAutoConnect = true;
+            return;
+        }
+
         String streamUrl = ApiClient.getServerUrl() + "/stream";
         Intent intent = new Intent(this, PlayerService.class);
         intent.putExtra("action", "play");
